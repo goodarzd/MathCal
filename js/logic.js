@@ -12,7 +12,7 @@ export const MODES = {
     id: 'standard', title: 'Standard',
     operators: ['+', '−', '×', '÷'],
     functions: ['sqrt', 'round', 'int'],
-    maxUsesPerOperation: 2,
+    maxUsesPerOperation: 3,
     wholeDivisionOnly: false,
   },
   junior: {
@@ -123,7 +123,7 @@ export const ERRORS = {
   noNumbers: 'Use the date numbers on the left-hand side.',
   needsBothNumbers: 'Use both numbers on the left-hand side.',
   usesRightHandSide: "The right-hand-side number can't also appear on the left.",
-  operationReused: 'Each operation can be used at most twice.',
+  operationReused: 'Each operation can be used at most three times.',
   operationNotInJunior: "√ isn't part of the Junior version.",
   divisionNotWhole: 'In Junior, ÷ must give a whole number, like 12 ÷ 3.',
 };
@@ -452,7 +452,7 @@ export class SolveTimer {
 //
 // Finds the highest-scoring equation for a day. Expressions are built bottom-up from the two
 // left-hand-side numbers, and an answer must use both. In Standard each operation may be used at
-// most twice and the search stops at five numbers; Junior searches six. Duplicate values are
+// most three times and the search stops at five numbers; Junior searches six. Duplicate values are
 // dropped as it goes, and every answer is re-checked with the game's own rules.
 
 /** Fewer numbers and operations first, then the shorter text, then alphabetical. */
@@ -488,7 +488,8 @@ let LOW = 0;
 for (let f = 0; f < FIELD_COUNT; f++) LOW |= 1 << (3 * f);
 const HIGH = LOW << 2;
 const fieldUnit = (f) => 1 << (3 * f);
-const fits = (ops) => (ops & HIGH) === 0 && ((ops >> 1) & ops & LOW) === 0;
+// A field (at most 7 here) is over 3 exactly when its bit 2 is set.
+const fits = (ops) => (ops & HIGH) === 0;
 function opTotal(ops) {
   let t = 0;
   for (let f = 0; f < FIELD_COUNT; f++) t += (ops >> (3 * f)) & 7;
@@ -643,7 +644,7 @@ class Search {
       }
     }
 
-    // Add √ / int / round variants (each at most twice in Standard) that change the value.
+    // Add √ / int / round variants (each at most three times in Standard) that change the value.
     let frontier = orderedGroups(pools);
     while (frontier.length > 0) {
       const next = new Map();

@@ -152,7 +152,7 @@ function modeChoiceView() {
     <h1 class="large-title" style="font-size:40px;margin-top:40px">MathCal</h1>
     <p style="font-size:20px;margin:0 4px">Would you like to play the <b>Junior</b> version?</p>
     ${choice('junior', ICON.star, 'var(--olive)', 'Yes, play Junior', 'Uses <b>+&nbsp; −&nbsp; ×&nbsp; ÷</b> as often as you like, with <b>÷</b> only when it gives a whole number. No square roots.')}
-    ${choice('standard', ICON.fx, 'var(--accent)', 'No, play Standard', 'Uses <b>+&nbsp; −&nbsp; ×&nbsp; ÷</b>, <b>√</b> (square root), <b>round</b> and <b>int</b>, each up to twice.')}
+    ${choice('standard', ICON.fx, 'var(--accent)', 'No, play Standard', 'Uses <b>+&nbsp; −&nbsp; ×&nbsp; ÷</b>, <b>√</b> (square root), <b>round</b> and <b>int</b>, each up to three times.')}
     <p class="footnote" style="margin:0 4px">Each version keeps its own scores and trophies. You can switch later from the Today page.</p>
   </main>`;
 }
@@ -211,7 +211,7 @@ function homeView(s) {
         ${rule(3, 'Use <b>both</b> other numbers on the <b>left-hand side</b> with simple math so the equation holds.')}
         ${junior
           ? rule(4, 'Allowed: <b>+&nbsp; −&nbsp; ×&nbsp; ÷</b>, <b>round</b> and <b>int</b>, as many times as you like. <b>÷</b> must give a whole number: 12 ÷ 3 is fine, 12 ÷ 5 is not. Brackets are free.')
-          : rule(4, 'Allowed: <b>+&nbsp; −&nbsp; ×&nbsp; ÷</b>, <b>√</b> (square root), <b>round</b> (nearest whole number) and <b>int</b> (whole-number part, e.g. int(7.9) = 7). Each operation can be used <b>at most twice</b>; brackets are free.')}
+          : rule(4, 'Allowed: <b>+&nbsp; −&nbsp; ×&nbsp; ÷</b>, <b>√</b> (square root), <b>round</b> (nearest whole number) and <b>int</b> (whole-number part, e.g. int(7.9) = 7). Each operation can be used <b>at most three times</b>; brackets are free.')}
         ${rule(5, `You get <b>${MAX_TRIES} tries</b> a day. After the third wrong answer your turn ends and the best-scoring answer is revealed.`)}
       </div>
     </section>
